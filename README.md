@@ -4,16 +4,13 @@ Game parkour 2D chạy trên web. Một con stickman xanh tên **Vector** phá b
 
 ## Cách chơi
 
-Tải cả repo về rồi mở `index.html` bằng trình duyệt trên máy tính (cần bàn phím và chuột).
+Vào **https://tuanphong3108.github.io/parkour/** bằng trình duyệt trên máy tính (cần bàn phím và chuột). Bấm **Chơi** thì game chuyển sang toàn màn hình.
 
-Nên chạy qua server cục bộ để âm thanh tải đầy đủ:
+### Chơi offline
 
-```bash
-python -m http.server 8000
-# rồi mở http://localhost:8000
-```
+Mở trang một lần khi có mạng và đợi màn hình chính báo **Đã sẵn sàng chơi offline** (khoảng 26 MB). Sau đó mất mạng vẫn chơi được.
 
-Bấm **Chơi** thì game chuyển sang toàn màn hình.
+Khi sửa game: file mới phải thêm vào danh sách trong `sw.js`; đổi nhạc nền thì tăng số `MEDIA_CACHE`.
 
 ## Điều khiển
 
@@ -21,7 +18,6 @@ Bấm **Chơi** thì game chuyển sang toàn màn hình.
 |---|---|
 | `A` `D` hoặc `←` `→` | Chạy |
 | `Space`, `W` hoặc `↑` | Nhảy, vào cổng Nether |
-| `R` | Thử lại |
 | `T` | Mở chat |
 | `Esc` | Menu tạm dừng |
 
