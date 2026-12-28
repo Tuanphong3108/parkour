@@ -43,6 +43,8 @@ Khi sửa game: file mới phải thêm vào danh sách trong `sw.js`; đổi nh
 
 Trong menu có chỉnh âm lượng, **Hồi sinh tức thì** (mặc định tắt), bảng **Tiến trình** và Reset game.
 
+**Giao diện** (trong Tuỳ chọn): Minecraft, Material 3 Expressive hoặc WinUI 3. Chỉ đổi menu, chat và thông báo; thế giới trong game giữ nguyên.
+
 ## Lưu game
 
 Tiến độ được lưu trong trình duyệt (`localStorage`) khi qua checkpoint hoặc qua màn. Tải lại trang lúc chưa có gì được lưu, hoặc sau khi phá đảo, là chơi lại từ đầu. Thành tựu vẫn được giữ.

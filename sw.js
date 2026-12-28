@@ -3,11 +3,12 @@
    - Đổi nội dung một file trong MEDIA thì tăng số của MEDIA_CACHE.
    - Đổi danh sách SHELL thì tăng số của SHELL_CACHE. */
 const PREFIX = 'parkour-'; // origin github.io dùng chung với app khác, chỉ đụng cache của game này
-const SHELL_CACHE = PREFIX + 'shell-v1';
+const SHELL_CACHE = PREFIX + 'shell-v2';
 const MEDIA_CACHE = PREFIX + 'media-v1';
 
 const SHELL = [
-  './index.html', './favicon.svg', './minecraft.ttf', './minecraft_ten.ttf',
+  './index.html', './favicon.svg', './ui.css', './ui.js',
+  './fonts/gsf-latin.woff2', './fonts/gsf-latin-ext.woff2', './fonts/gsf-vietnamese.woff2', './minecraft.ttf', './minecraft_ten.ttf',
   './in.ogg', './out.ogg', './click_stereo.mp3', './release.mp3',
   './challenge_complete.ogg', './nether_portal_ambient.ogg', './portal_teleportation.ogg',
   ...['chet', 'dia_nguk', 'diem_hoi_sinh', 'hard', 'hardcore', 'howdidwegethere', 'ket_thuc',
