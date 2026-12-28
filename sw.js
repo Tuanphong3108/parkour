@@ -3,7 +3,7 @@
    - Đổi nội dung một file trong MEDIA thì tăng số của MEDIA_CACHE.
    - Đổi danh sách SHELL thì tăng số của SHELL_CACHE. */
 const PREFIX = 'parkour-'; // origin github.io dùng chung với app khác, chỉ đụng cache của game này
-const SHELL_CACHE = PREFIX + 'shell-v3';
+const SHELL_CACHE = PREFIX + 'shell-v4';
 const MEDIA_CACHE = PREFIX + 'media-v1';
 
 const SHELL = [

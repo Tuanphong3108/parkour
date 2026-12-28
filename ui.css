@@ -72,6 +72,14 @@
 :root[data-ui="winui"] #instantBtn::after{width:40px;height:20px;border-width:1px;background-image:radial-gradient(circle 6px at 9px 50%,var(--muted) 98%,#0000)}
 :root[data-ui="winui"] #instantBtn[aria-pressed="true"]::after{background-image:radial-gradient(circle 6px at calc(100% - 9px) 50%,#000 98%,#0000)}
 
+/* M3E: công tắc giống Media Player (md-switch có icon, chấm luôn 24px, trượt nảy 500ms) */
+:root[data-ui="m3"] #instantBtn{height:48px}
+:root[data-ui="m3"] #instantBtn::after{box-sizing:border-box;flex:none;width:52px;height:32px;border:2px solid var(--line);background:var(--field);transition:background-color .2s,border-color .2s}
+:root[data-ui="m3"] #instantBtn::before{content:"";position:absolute;z-index:1;top:calc(50% - 12px);right:40px;width:24px;height:24px;border-radius:50%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2336343d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/16px no-repeat var(--line);transition:right .5s cubic-bezier(.34,1.56,.64,1),background-color .2s}
+:root[data-ui="m3"] #instantBtn[aria-pressed="true"]::after{border-color:var(--accent);background:var(--accent)}
+:root[data-ui="m3"] #instantBtn[aria-pressed="true"]::before{right:20px;background-color:var(--on-accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6deff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E")}
+
 /* ---------- thanh âm lượng ---------- */
 :root:not([data-ui="mc"]) label.slider{display:flex;flex-direction:column;align-items:stretch;gap:2px;height:auto;padding:8px 16px 6px;background:var(--card);color:var(--text);cursor:default}
 :root:not([data-ui="mc"]) label.slider:hover{background:var(--card)}
@@ -131,4 +139,4 @@
 :root:not([data-ui="mc"]) .ach-sec-tab{border-radius:999px;font:600 13px var(--font);padding:4px 14px;background:var(--btn);color:var(--btn-text)}
 :root:not([data-ui="mc"]) .ach-sec-line{display:none}
 
-@media (prefers-reduced-motion:reduce){:root:not([data-ui="mc"]) *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){:root:not([data-ui="mc"]) :is(*,*::before,*::after){transition:none!important}}
