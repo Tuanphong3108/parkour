@@ -3,7 +3,7 @@
    - Đổi nội dung một file trong MEDIA thì tăng số của MEDIA_CACHE.
    - Đổi danh sách SHELL thì tăng số của SHELL_CACHE. */
 const PREFIX = 'parkour-'; // origin github.io dùng chung với app khác, chỉ đụng cache của game này
-const SHELL_CACHE = PREFIX + 'shell-v5';
+const SHELL_CACHE = PREFIX + 'shell-v6';
 const MEDIA_CACHE = PREFIX + 'media-v1';
 
 const SHELL = [
@@ -67,23 +67,25 @@ self.addEventListener('fetch', event => {
   url.search = url.hash = '';
 
   if (req.mode === 'navigate') {
-    if (url.href === self.registration.scope || url.href === PAGE_URL) event.respondWith(page(event));
+    if (url.href === self.registration.scope || url.href === PAGE_URL) event.respondWith(fresh(event, PAGE_URL));
     return;
   }
   // <audio> xin từng khúc (Range): phải tự cắt từ bản đã lưu, không thì offline bị câm
   if (req.headers.has('range')) event.respondWith(ranged(req, url.href));
+  else if (/\.(js|css)$/.test(url.pathname)) event.respondWith(fresh(event, url.href));
   else event.respondWith(asset(event, url.href));
 });
 
-// Trang game: ưu tiên mạng để luôn là bản mới nhất, mất mạng hoặc mạng lag thì lấy bản đã lưu
-async function page(event) {
+// Trang và code (html/js/css): ưu tiên mạng để các file không bị lệch bản nhau,
+// mất mạng hoặc mạng lag quá 3 giây thì lấy bản đã lưu
+async function fresh(event, key) {
   const cache = await caches.open(SHELL_CACHE);
   const network = fetch(event.request.url, { cache: 'no-cache' }).then(async res => {
-    if (res.status === 200) await cache.put(PAGE_URL, res.clone());
+    if (res.status === 200) await cache.put(key, res.clone());
     return res;
   });
   event.waitUntil(network.catch(() => {}));
-  const saved = await cache.match(PAGE_URL);
+  const saved = await cache.match(key);
   if (!saved) return network;
   const timeout = new Promise(resolve => setTimeout(resolve, 3000, saved.clone()));
   return Promise.race([network.then(res => res.ok ? res : saved), timeout]).catch(() => saved);

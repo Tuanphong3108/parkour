@@ -25,6 +25,15 @@
   dialog.addEventListener('keydown', e => e.stopPropagation());
   vol.addEventListener('input', fill);
 
+  // Hộp thoại mở sau sẽ nằm trên con trỏ giả, nên đưa con trỏ lên trên cùng lại
+  const ghost = $('ghost');
+  const raise = new MutationObserver(list => {
+    if (!list.some(m => m.target.open) || !ghost.matches(':popover-open')) return;
+    ghost.hidePopover();
+    ghost.showPopover();
+  });
+  document.querySelectorAll('dialog').forEach(d => raise.observe(d, { attributeFilter: ['open'] }));
+
   apply(NAMES[root.dataset.ui] ? root.dataset.ui : 'mc');
   fill();
 })();
