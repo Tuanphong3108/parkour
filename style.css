@@ -32,7 +32,7 @@ body:has(#stage.nocursor),body:has(#stage.nocursor) *{cursor:none!important}
 dialog{max-height:100%;overflow:auto}
 #world{image-rendering:pixelated}
 body{font-synthesis:none}
-#menu{width:420px;max-height:100%;overflow:auto;background:none;padding:8px 10px;text-align:center;color:#fff;text-shadow:2px 2px #3f3f3f;transition:none}
+#menu{width:480px;max-width:calc(100% - 24px);max-height:100%;overflow:auto;background:none;padding:8px 10px;text-align:center;color:#fff;text-shadow:2px 2px #3f3f3f;transition:none}
 #menu::backdrop,#modeMenu::backdrop{background:#0007;backdrop-filter:blur(6px)}
 #modeMenu{width:420px;max-height:100%;overflow:auto;background:none;padding:8px 10px;text-align:center;color:#fff;text-shadow:2px 2px #3f3f3f;transition:none}
 #modeMenu h2{font:20px MC,system-ui;margin-bottom:18px}
@@ -40,7 +40,14 @@ body{font-synthesis:none}
 #modeConfirm{display:grid;gap:0}#modeConfirmBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}#modeConfirmBtns .mc{width:100%}#modeConfirm[hidden],#modeGrid[hidden]{display:none}.mode-desc{color:#e6e6e6;font:14px MC,system-ui;line-height:1.5;text-shadow:1px 1px #000;margin:0 0 36px}#modeCancel{margin-top:16px}
 #modeHardcore{background:linear-gradient(#7d1b1bd9,#7d1b1bd9);box-shadow:inset 2px 2px #ff8a8080,inset -2px -4px #00000070}
 #menu h2{font:20px MC,system-ui;margin-bottom:28px}
-#mcMain,#mcCredits{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mcMain,#mcOptions,#mcAudio,#mcCredits{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mcOptions .mc,#mcAudio .mc{min-width:0;padding:0 10px;overflow:hidden}
+#mcOptions .btn-lbl,#mcAudio .btn-lbl{display:block;max-width:100%;overflow:hidden;white-space:nowrap}
+#mcOptions .btn-lbl>span,#mcAudio .btn-lbl>span{display:inline-block}
+.btn-lbl.is-overflow>span{animation:btn-marquee 5.5s ease-in-out infinite alternate}
+@keyframes btn-marquee{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--shift,0px))}}
+@media (prefers-reduced-motion:reduce){.btn-lbl.is-overflow>span{animation:none}}
+#optsBack,#audioBack{margin-top:6px}
 #mcCredits p{grid-column:1/-1;color:#fff;font-size:13px;line-height:1.8}
 #mcCredits a{color:#ffff55}
 .mc{position:relative;height:40px;display:grid;place-items:center;border:2px solid #000;border-radius:0;outline:none;color:#fff;font:16px MC,system-ui;text-shadow:2px 2px #3f3f3f;
