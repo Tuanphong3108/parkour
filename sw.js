@@ -3,7 +3,7 @@
    - Đổi nội dung một file trong MEDIA thì tăng số của MEDIA_CACHE.
    - Đổi danh sách SHELL thì tăng số của SHELL_CACHE. */
 const PREFIX = 'parkour-'; // origin github.io dùng chung với app khác, chỉ đụng cache của game này
-const SHELL_CACHE = PREFIX + 'shell-v6';
+const SHELL_CACHE = PREFIX + 'shell-v7';
 const MEDIA_CACHE = PREFIX + 'media-v1';
 
 const SHELL = [
@@ -16,7 +16,7 @@ const SHELL = [
     'ko_dung_lenh', 'ko_the_nhan', 'menu_context', 'thu_thach_moi', 'tu_do'].map(n => `./ACHIEVEMENTS/${n}.png`)
 ];
 // Nhạc nền nặng (~23 MB): để cache riêng, khỏi tải lại mỗi lần cập nhật game
-const MEDIA = ['./Nhac_Chill_Minecraft.mp3', './Mark_Rober_Boss_Theme.mp3'];
+const MEDIA = ['./Nhac_Chill_Minecraft.mp3', './Mark_Rober_Boss_Theme.mp3', './Mark Rober.ogg'];
 
 const abs = path => new URL(path, self.registration.scope).href;
 const MEDIA_URLS = new Set(MEDIA.map(abs));
@@ -115,10 +115,11 @@ async function ranged(req, url) {
   const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
   const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
   if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  const contentType = saved.headers.get('Content-Type') || (/\.mp3$/i.test(url) ? 'audio/mpeg' : /\.ogg$/i.test(url) ? 'audio/ogg' : '');
   return new Response(blob.slice(start, end + 1), {
     status: 206,
     headers: {
-      'Content-Type': saved.headers.get('Content-Type') || '',
+      'Content-Type': contentType,
       'Content-Range': `bytes ${start}-${end}/${size}`,
       'Content-Length': String(end - start + 1),
       'Accept-Ranges': 'bytes'
