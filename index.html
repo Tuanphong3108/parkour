@@ -37,13 +37,25 @@
     <h2 id="menuTitle">Tạm dừng</h2>
     <div id="mcMain">
       <button type="button" class="mc wide" id="resume" autofocus>Chơi tiếp</button>
-      <label class="mc wide slider"><input type="range" id="vol" min="0" max="100" step="10" value="60" aria-label="Âm lượng"><span id="volText" aria-hidden="true">Âm lượng: 60%</span></label>
-      <button type="button" class="mc wide" id="nameBtn">Tên người chơi...</button>
-      <button type="button" class="mc wide" id="instantBtn" aria-pressed="false">Hồi sinh tức thì: Tắt</button>
-      <button type="button" class="mc wide" id="uiBtn">Giao diện...</button>
+      <button type="button" class="mc wide" id="optsBtn">Tuỳ chọn...</button>
       <button type="button" class="mc" id="advBtn">Tiến trình</button>
       <button type="button" class="mc" id="creditsBtn">Ghi công...</button>
       <button type="button" class="mc wide" id="reset"><span id="resetText">Reset game</span></button>
+    </div>
+    <div id="mcOptions" hidden>
+      <button type="button" class="mc has-marquee" id="audioBtn" data-tip-title="Âm thanh" data-tip-desc="Chỉnh âm lượng tổng, nhạc nền, người chơi, Vector và môi trường"><span class="btn-lbl"><span>Âm thanh...</span></span></button>
+      <button type="button" class="mc has-marquee" id="nameBtn" data-tip-title="Đổi tên" data-tip-desc="Thay đổi tên hiển thị của người chơi trong game và chat"><span class="btn-lbl"><span>Đổi tên</span></span></button>
+      <button type="button" class="mc has-marquee" id="instantBtn" aria-pressed="false" data-tip-title="Hồi sinh tức thì" data-tip-desc="Tự động hồi sinh ngay sau khi chết mà không cần bấm nút"><span class="btn-lbl"><span>Hồi sinh tức thì<span class="state">: Tắt</span></span></span></button>
+      <button type="button" class="mc has-marquee" id="uiBtn" data-tip-title="Giao diện" data-tip-desc="Chuyển đổi phong cách giao diện: Minecraft, Material 3 hoặc WinUI 3"><span class="btn-lbl"><span>Giao diện...</span></span></button>
+      <button type="button" class="mc wide" id="optsBack">Xong</button>
+    </div>
+    <div id="mcAudio" hidden>
+      <label class="mc wide slider" data-tip-title="Âm thanh tổng" data-tip-desc="Điều chỉnh âm lượng chung của toàn bộ trò chơi"><input type="range" id="vol" min="0" max="100" step="10" value="60" aria-label="Âm thanh tổng"><span id="volText" class="btn-lbl" aria-hidden="true"><span>Âm thanh tổng: 60%</span></span></label>
+      <label class="mc slider" data-tip-title="Nhạc nền" data-tip-desc="Nhạc chill, nhạc đối đầu Vector và nhạc chiến thắng"><input type="range" id="volMusic" min="0" max="100" step="10" value="100" aria-label="Nhạc nền"><span id="volMusicText" class="btn-lbl" aria-hidden="true"><span>Nhạc nền: 100%</span></span></label>
+      <label class="mc slider" data-tip-title="Người chơi" data-tip-desc="Tiếng nhảy, lưu điểm, chết, bấm nút và thành tựu"><input type="range" id="volPlayer" min="0" max="100" step="10" value="100" aria-label="Người chơi"><span id="volPlayerText" class="btn-lbl" aria-hidden="true"><span>Người chơi: 100%</span></span></label>
+      <label class="mc slider" data-tip-title="Vector" data-tip-desc="Tiếng đánh, ném đồ và hiệu ứng của Vector"><input type="range" id="volVector" min="0" max="100" step="10" value="100" aria-label="Vector"><span id="volVectorText" class="btn-lbl" aria-hidden="true"><span>Vector: 100%</span></span></label>
+      <label class="mc slider" data-tip-title="Môi trường" data-tip-desc="Tiếng cổng Địa Ngục và dịch chuyển không gian"><input type="range" id="volAmbient" min="0" max="100" step="10" value="100" aria-label="Môi trường"><span id="volAmbientText" class="btn-lbl" aria-hidden="true"><span>Môi trường: 100%</span></span></label>
+      <button type="button" class="mc wide" id="audioBack">Xong</button>
     </div>
     <div id="mcCredits" hidden>
       <p>Sharou – 2:23 AM (DOVA-SYNDROME)<br>
