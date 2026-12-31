@@ -106,6 +106,42 @@
       </div>
     </div>
   </dialog>
+  <aside id="devPanel" hidden aria-label="Developer Mode">
+    <div class="dev-hd">
+      <span>DEV MODE</span>
+      <div class="dev-hd-btns">
+        <button type="button" id="devMin" title="Thu gọn">–</button>
+        <button type="button" id="devClose" title="Tắt Dev Mode">×</button>
+      </div>
+    </div>
+    <div id="devBody">
+      <div class="dev-sec">Màn chơi</div>
+      <div class="dev-grid dev-lvls">
+        <button type="button" data-dev-lvl="1">1</button>
+        <button type="button" data-dev-lvl="2">2</button>
+        <button type="button" data-dev-lvl="3">3</button>
+        <button type="button" data-dev-lvl="4">4</button>
+        <button type="button" data-dev-lvl="5">5</button>
+        <button type="button" data-dev-lvl="6">6</button>
+        <button type="button" data-dev-lvl="boss1">B1</button>
+        <button type="button" data-dev-lvl="boss2">B2</button>
+        <button type="button" data-dev-lvl="end">End</button>
+      </div>
+      <div class="dev-grid dev-acts">
+        <button type="button" id="devFlyBtn">Bay: Tắt</button>
+        <button type="button" id="devKillBtn" class="dev-danger">Kill</button>
+        <button type="button" id="devSaveBtn">Lưu</button>
+        <button type="button" id="devNextTrkBtn">Next nhạc</button>
+      </div>
+      <div class="dev-sec" id="devQueueHd">Queue nhạc</div>
+      <div id="devQueueBox"></div>
+      <form id="devCmdForm" autocomplete="off">
+        <input id="devCmdInput" type="text" placeholder="level 3 | fly | kill | skip | off" spellcheck="false">
+        <button type="submit">Chạy</button>
+      </form>
+      <div id="devOut"></div>
+    </div>
+  </aside>
 </main>
 <dialog id="achScreen" aria-labelledby="achTitle">
   <div class="ach-bar">
@@ -159,42 +195,6 @@
 </dialog>
 <img id="ghost" popover="manual" alt="">
 <div id="mcTip" popover="manual" hidden aria-hidden="true"><div class="mc-tip-title"></div><div class="mc-tip-desc"></div></div>
-<aside id="devPanel" hidden aria-label="Developer Mode">
-  <div class="dev-hd">
-    <span>DEV MODE</span>
-    <div class="dev-hd-btns">
-      <button type="button" id="devMin" title="Thu gọn">–</button>
-      <button type="button" id="devClose" title="Tắt Dev Mode">×</button>
-    </div>
-  </div>
-  <div id="devBody">
-    <div class="dev-sec">Màn chơi</div>
-    <div class="dev-grid dev-lvls">
-      <button type="button" data-dev-lvl="1">1</button>
-      <button type="button" data-dev-lvl="2">2</button>
-      <button type="button" data-dev-lvl="3">3</button>
-      <button type="button" data-dev-lvl="4">4</button>
-      <button type="button" data-dev-lvl="5">5</button>
-      <button type="button" data-dev-lvl="6">6</button>
-      <button type="button" data-dev-lvl="boss1">B1</button>
-      <button type="button" data-dev-lvl="boss2">B2</button>
-      <button type="button" data-dev-lvl="end">End</button>
-    </div>
-    <div class="dev-grid dev-acts">
-      <button type="button" id="devFlyBtn">Bay: Tắt</button>
-      <button type="button" id="devKillBtn" class="dev-danger">Kill</button>
-      <button type="button" id="devSaveBtn">Lưu</button>
-      <button type="button" id="devNextTrkBtn">Next nhạc</button>
-    </div>
-    <div class="dev-sec" id="devQueueHd">Queue nhạc</div>
-    <div id="devQueueBox"></div>
-    <form id="devCmdForm" autocomplete="off">
-      <input id="devCmdInput" type="text" placeholder="level 3 | fly | kill | skip | off" spellcheck="false">
-      <button type="submit">Chạy</button>
-    </form>
-    <div id="devOut"></div>
-  </div>
-</aside>
 <script src="game.js"></script>
 <script src="ui.js"></script>
 <script>
