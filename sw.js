@@ -3,7 +3,7 @@
    - Đổi nội dung một file trong MEDIA thì tăng số của MEDIA_CACHE.
    - Đổi danh sách SHELL thì tăng số của SHELL_CACHE. */
 const PREFIX = 'parkour-'; // origin github.io dùng chung với app khác, chỉ đụng cache của game này
-const SHELL_CACHE = PREFIX + 'shell-v7';
+const SHELL_CACHE = PREFIX + 'shell-v8';
 const MEDIA_CACHE = PREFIX + 'media-v1';
 
 const SHELL = [
@@ -16,7 +16,7 @@ const SHELL = [
     'ko_dung_lenh', 'ko_the_nhan', 'menu_context', 'thu_thach_moi', 'tu_do'].map(n => `./ACHIEVEMENTS/${n}.png`)
 ];
 // Nhạc nền nặng (~23 MB): để cache riêng, khỏi tải lại mỗi lần cập nhật game
-const MEDIA = ['./Nhac_Chill_Minecraft.mp3', './Mark_Rober_Boss_Theme.mp3', './Mark Rober.ogg'];
+const MEDIA = ['./Nhac_Chill_Minecraft.mp3', './Mark_Rober_Boss_Theme.mp3', './Mark Rober.ogg', './mark boss.mp3'];
 
 const abs = path => new URL(path, self.registration.scope).href;
 const MEDIA_URLS = new Set(MEDIA.map(abs));
