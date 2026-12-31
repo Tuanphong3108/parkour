@@ -141,4 +141,17 @@
 :root:not([data-ui="mc"]) .ach-sec-tab{border-radius:999px;font:600 13px var(--font);padding:4px 14px;background:var(--btn);color:var(--btn-text)}
 :root:not([data-ui="mc"]) .ach-sec-line{display:none}
 
+:root:not([data-ui="mc"]) #devPanel{font-family:var(--font);background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid #ffffff1f;border-radius:var(--r-card);box-shadow:0 8px 28px #0008;text-shadow:none;backdrop-filter:blur(10px)}
+:root:not([data-ui="mc"]) #devPanel *{font-family:var(--font);text-shadow:none}
+:root:not([data-ui="mc"]) .dev-hd{background:var(--card);border-bottom:1px solid #ffffff14;box-shadow:none;color:var(--accent);font-weight:700}
+:root:not([data-ui="mc"]) #devPanel button{background:var(--btn);color:var(--btn-text);border:1px solid var(--btn-border);border-radius:var(--r-btn);box-shadow:none;font-weight:600}
+:root:not([data-ui="mc"]) #devPanel button:hover{outline:0;background:var(--btn-hover)}
+:root:not([data-ui="mc"]) #devPanel button.dev-on{background:var(--accent);color:var(--on-accent)}
+:root:not([data-ui="mc"]) #devPanel button.dev-danger{background:#8c1d18;color:#f9dedc}
+:root:not([data-ui="mc"]) .dev-sec{color:var(--muted);font-weight:600}
+:root:not([data-ui="mc"]) #devQueueBox{background:var(--field);border:1px solid #ffffff14;border-radius:var(--r-field)}
+:root:not([data-ui="mc"]) .dev-q-row.cur{color:var(--accent);font-weight:700}
+:root:not([data-ui="mc"]) #devCmdInput{background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:var(--r-field)}
+:root:not([data-ui="mc"]) #devCmdInput:focus{border-color:var(--accent)}
+:root:not([data-ui="mc"]) #devOut{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){:root:not([data-ui="mc"]) :is(*,*::before,*::after){transition:none!important}}
